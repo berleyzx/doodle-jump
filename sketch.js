@@ -1,7 +1,33 @@
+import Platform from "./platform.js";
+import MovingPlatform frim "./movingPlatform.js";
+import Player from "./player.js";
+
+
 let climb = 0;
 let best = 0;
 let state = "ready";
-//in scrollIfNeeded(climb += shift; best = max(best, floor(climb)); 
+let Player;
+let pads;
+
+const CAMERA_LINE = 180
+
+window.setup = function () {
+    createCanvas(360, 420);
+    resetGame();
+};
+
+window.draw = function() {
+    if (state === "playing") {
+        updateGame();
+    }
+
+    background(240);
+    for (const pad of pads) {
+        pad.sjow();
+    }
+}
+
+player.show();
 
 //scoreboard
 function draw() {
@@ -17,16 +43,19 @@ if (state === "ready") {
 }
 
 if (state === "over") {
+    text("Game Over", 135, 210);
     text("Press Space to try again", 100, 240);
 }
 }
-
 //start the game with space
 window.keyPressed = function(event) {
-    if (event.code === "Space" && state !== "playing") {
+    if (event.code === "Space" && !event.repeat && state !== "playing") {
         resetGame();
         state = "playing";
     }
+     if (["ArrowLeft", "ArrowRight", "Space"]
+        .includes(event.code)) {
+        return false;
 };
 
 //reset the game
@@ -36,8 +65,6 @@ function resetGame() {
     fillAbove();
     climb = 0;
 }
-
-
 //paltform
 function fillAbove() {
     let top = pads[pads.length - 1];
@@ -51,4 +78,70 @@ function fillAbove() {
         pads.push(top);
     }
 
+}
+
+
+
+
+
+
+
+function scrollIfNeeded() {
+
+    if (player.y < CAMERA_LINE) {
+
+        let shift = CAMERA_LINE - player.y;
+
+        player.y = CAMERA_LINE;
+
+        for (const pad of pads) {
+            pad.y += shift;
+        }
+
+        climb += shift;
+
+        best = max(best, floor(climb));
+    }
+}
+
+
+// Update the game
+function updateGame() {
+
+    // Move moving platforms
+    for (const pad of pads) {
+        if (pad instanceof MovingPlatform) {
+            pad.move();
+        }
+    }
+
+    // Move the player
+    const oldFoot = player.move();
+
+    // Check landing
+    let landing = null;
+
+    for (const pad of pads) {
+        if (pad.catches(player, oldFoot)) {
+            landing = pad;
+        }
+    }
+
+    if (landing !== null) {
+        player.bounce(landing);
+    }
+
+    // Scroll the scene
+    scrollIfNeeded();
+
+    // Generate new platforms
+    fillAbove();
+
+    // Remove old platforms
+    pads = pads.filter(pad => pad.y < height + 24);
+
+    // Detect game over
+    if (player.y > height) {
+        state = "over";
+    }
 }

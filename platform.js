@@ -1,6 +1,6 @@
 export default class Platform {
 
-    constructor(x. y. w) {
+    constructor(x, y, w) {
         this.x = x;
         this.y = y;
         this.w = w;
