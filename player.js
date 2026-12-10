@@ -3,17 +3,30 @@ const JUMP_SPEED = -11;
 
 export default class Player {
 
-    constructor(x, y) {
+constructor(x, y, images) {
         this.x = x;
         this.y = y;
         this.w = 40;
         this.h = 50;
         this.vy = 0;
+        this.images = images;
+        this.direction = "standing";
     }
 
-    show(){
-        fill("purple");
-        rect(this.x, this.y, this.w, this.h);
+    show() {
+    let currentImage = this.images.standing;
+
+    if (keyIsDown(LEFT_ARROW)) {
+        currentImage = this.images.left;
+    } 
+    else if (keyIsDown(RIGHT_ARROW)) {
+        currentImage = this.images.right;
+    } 
+    else if (this.vy < 0) {
+        currentImage = this.images.jumping;
+    }
+
+    image(currentImage, this.x, this.y, this.w, this.h);
     }
 
     move() {

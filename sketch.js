@@ -8,8 +8,18 @@ let best = 0;
 let state = "ready";
 let pads;
 let player;
+let playerImages;
 
 const CAMERA_LINE = 180
+
+window.preload = function () {
+    playerImages = {
+        standing: loadImage("assets/standing.png"),
+        jumping: loadImage("assets/jumping.png"),
+        left: loadImage("assets/left.png"),
+        right: loadImage("assets/right.png")
+    };
+};
 
 window.setup = function () {
     createCanvas(360, 420);
@@ -66,7 +76,7 @@ window.keyPressed = function(event) {
 
 //reset the game
 function resetGame() {
-    player = new Player(180, 260);
+    player = new Player(180, 260, playerImages);
     pads = [new Platform(125, 398, 110)];
     fillAbove();
     climb = 0;
