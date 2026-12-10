@@ -3,6 +3,7 @@ import MovingPlatform from "./movingPlatform.js";
 import Player from "./player.js";
 
 let backgroundImg;
+let loseImg;
 let climb = 0;
 let best = 0;
 let state = "ready";
@@ -14,6 +15,7 @@ const CAMERA_LINE = 260;
 
 window.preload = function () {
     backgroundImg = loadImage("assets/background.png");
+    loseImg = loadImage("assets/stawbergy.png");
 
     playerImages = {
         standing: loadImage("assets/standing.png"),
@@ -33,24 +35,43 @@ window.draw = function() {
         updateGame();
     }
 
+    // Game over screen
+    if (state === "over") {
+        background("#f8dce8");
+
+        let imgSize = 360;
+        let imgX = (width - imgSize) / 2;
+        let imgY = 20;
+
+        imageMode(CORNER);
+        image(loseImg, imgX, imgY, imgSize, imgSize);
+
+        textAlign(CENTER, CENTER);
+        textStyle(BOLD);
+        textSize(34);
+        stroke("#bd7894");
+        strokeWeight(3);
+        fill("white");
+        text("YOU LOSE", width / 2, imgY + 255);
+
+        noStroke();
+        textSize(16);
+        fill("#000000");
+        text("SPACE TO TRY AGAIN", width / 2, imgY + imgSize + 35);
+
+        noStroke();
+        fill("#000000");
+        textSize(16);
+        text("Score: " + floor(climb), width / 2, imgY + imgSize + 70);
+        text("Best: " + best, width / 2, imgY + imgSize + 95);
+
+        return;
+    }
+
+    // Normal game screen
     background(240);
     imageMode(CORNER);
-    let scale = max(
-    width / backgroundImg.width,
-    height / backgroundImg.height
-    );
-
-    let sw = width / scale;
-    let sh = height / scale;
-
-    let sx = (backgroundImg.width - sw) / 2;
-    let sy = (backgroundImg.height - sh) / 2;
-
-image(
-    backgroundImg,
-    0, 0, width, height,
-    sx, sy, sw, sh
-);
+    image(backgroundImg, 0, 0, width, height);
 
     for (const pad of pads) {
         pad.show();
@@ -59,19 +80,18 @@ image(
     player.show();
 
     drawHud();
-
-}
+};
 
 
 
 //scoreboard
 function drawHud() {
-
+    textAlign(LEFT, TOP);
     fill("black");
     textSize(16);
 
-text("score: " + floor(climb), 14, 22);
-text("Best: " + best, 14,42);
+    text("score: " + floor(climb), 20, 28);
+    text("Best: " + best, 20, 48);
 
 if (state === "ready") {
     text("press Space to start", 106, 240);
