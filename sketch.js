@@ -2,7 +2,7 @@ import Platform from "./platform.js";
 import MovingPlatform from "./movingPlatform.js";
 import Player from "./player.js";
 
-
+let backgroundImg;
 let climb = 0;
 let best = 0;
 let state = "ready";
@@ -13,6 +13,8 @@ let playerImages;
 const CAMERA_LINE = 180
 
 window.preload = function () {
+    backgroundImg = loadImage("assets/background.png");
+
     playerImages = {
         standing: loadImage("assets/standing.png"),
         jumping: loadImage("assets/jumping.png"),
@@ -32,6 +34,9 @@ window.draw = function() {
     }
 
     background(240);
+    imageMode(CORNER);
+    image(backgroundImg, 0, 0, width, height);
+
     for (const pad of pads) {
         pad.show();
     }

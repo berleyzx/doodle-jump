@@ -7,7 +7,8 @@ export default class Platform {
     }
 
     show() {
-        fill("green");
+        fill("#A8D5BA");
+        stroke("#A8D5BA")
         rect(this.x, this.y, this.w, 12)
 
     }
