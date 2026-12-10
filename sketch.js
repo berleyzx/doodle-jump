@@ -1,13 +1,13 @@
 import Platform from "./platform.js";
-import MovingPlatform frim "./movingPlatform.js";
+import MovingPlatform from "./movingPlatform.js";
 import Player from "./player.js";
 
 
 let climb = 0;
 let best = 0;
 let state = "ready";
-let Player;
 let pads;
+let player;
 
 const CAMERA_LINE = 180
 
@@ -23,14 +23,19 @@ window.draw = function() {
 
     background(240);
     for (const pad of pads) {
-        pad.sjow();
+        pad.show();
     }
+
+    player.show();
+
+    drawHud();
+
 }
 
-player.show();
+
 
 //scoreboard
-function draw() {
+function drawHud() {
 
     fill("black");
     textSize(16);
@@ -56,6 +61,7 @@ window.keyPressed = function(event) {
      if (["ArrowLeft", "ArrowRight", "Space"]
         .includes(event.code)) {
         return false;
+        }
 };
 
 //reset the game
