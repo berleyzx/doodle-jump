@@ -10,7 +10,7 @@ let pads;
 let player;
 let playerImages;
 
-const CAMERA_LINE = 180
+const CAMERA_LINE = 260;
 
 window.preload = function () {
     backgroundImg = loadImage("assets/background.png");
@@ -24,7 +24,7 @@ window.preload = function () {
 };
 
 window.setup = function () {
-    createCanvas(360, 420);
+    createCanvas(360, 600);
     resetGame();
 };
 
@@ -35,7 +35,22 @@ window.draw = function() {
 
     background(240);
     imageMode(CORNER);
-    image(backgroundImg, 0, 0, width, height);
+    let scale = max(
+    width / backgroundImg.width,
+    height / backgroundImg.height
+    );
+
+    let sw = width / scale;
+    let sh = height / scale;
+
+    let sx = (backgroundImg.width - sw) / 2;
+    let sy = (backgroundImg.height - sh) / 2;
+
+image(
+    backgroundImg,
+    0, 0, width, height,
+    sx, sy, sw, sh
+);
 
     for (const pad of pads) {
         pad.show();
@@ -81,8 +96,8 @@ window.keyPressed = function(event) {
 
 //reset the game
 function resetGame() {
-    player = new Player(180, 260, playerImages);
-    pads = [new Platform(125, 398, 110)];
+    player = new Player(180, 440, playerImages);
+    pads = [new Platform(125, 578, 110)];
     fillAbove();
     climb = 0;
 }

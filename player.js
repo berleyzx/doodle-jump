@@ -6,8 +6,8 @@ export default class Player {
 constructor(x, y, images) {
         this.x = x;
         this.y = y;
-        this.w = 40;
-        this.h = 50;
+        this.w = 44;
+        this.h = 55;
         this.vy = 0;
         this.images = images;
         this.direction = "standing";
