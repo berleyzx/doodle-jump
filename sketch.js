@@ -13,7 +13,7 @@ let playerImages;
 const CAMERA_LINE = 180
 
 window.preload = function () {
-    backgroundImg = loadImage("assests/background.png");
+    backgroundImg = loadImage("assets/background.png");
 
     playerImages = {
         standing: loadImage("assets/standing.png"),
