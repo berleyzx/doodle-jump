@@ -90,7 +90,12 @@ function fillAbove() {
             8, width - 96
         );
         let y = top.y - random(64, 100);
-        top = new Platform(x, y, 88);
+        if (random() < 0.3) {
+            top = new MovingPlatform(x, y, 88);
+        } else {
+            top = new Platform(x, y, 88);
+        }
+
         pads.push(top);
     }
 
