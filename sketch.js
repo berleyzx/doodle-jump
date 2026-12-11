@@ -1,6 +1,7 @@
 import Platform from "./platform.js";
 import MovingPlatform from "./movingPlatform.js";
 import Player from "./player.js";
+import BreakingPlatform from "./breakingPlatform.js";
 
 let backgroundImg;
 let loseImg;
@@ -130,9 +131,15 @@ function fillAbove() {
             8, width - 96
         );
         let y = top.y - random(64, 100);
-        if (random() < 0.3) {
+        let chance = random();
+
+        if (chance < 0.2) {
+            top = new BreakingPlatform(x, y, 88);
+        } 
+        else if (chance < 0.4) {
             top = new MovingPlatform(x, y, 88);
-        } else {
+        } 
+        else {
             top = new Platform(x, y, 88);
         }
 
@@ -189,7 +196,11 @@ function updateGame() {
     }
 
     if (landing !== null) {
-        player.bounce(landing);
+    if (landing instanceof BreakingPlatform) {
+        landing.break();
+    }
+
+    player.bounce(landing);
     }
 
     // Scroll the scene
@@ -199,7 +210,10 @@ function updateGame() {
     fillAbove();
 
     // Remove old platforms
-    pads = pads.filter(pad => pad.y < height + 24);
+    pads = pads.filter(pad => 
+    pad.y < height + 24 && 
+    !(pad instanceof BreakingPlatform && pad.broken)
+);
 
     // Detect game over
     if (player.y > height) {
