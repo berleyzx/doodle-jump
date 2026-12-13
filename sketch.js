@@ -18,7 +18,7 @@ const CAMERA_LINE = 260;
 window.preload = function () {
     backgroundImg = loadImage("assets/background.png");
     loseImg = loadImage("assets/stawbergy.png");
-    cloudImg = loadImage("assets/cloud.png");
+    cloudImg = loadImage("assets/cloud.png?v=2");
 
     playerImages = {
         standing: loadImage("assets/standing.png"),
